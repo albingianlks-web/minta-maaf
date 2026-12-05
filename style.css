@@ -1,0 +1,44 @@
+:root{--bg:#12050d;--card:rgba(255,255,255,.06);--line:rgba(255,160,190,.22);--pink:#ff5c8a;--rose:#ffb3c8;--text:#fbe9ef;--mute:#c9a0b0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(900px 600px at 50% 0%,#4a0f33 0,var(--bg) 70%);color:var(--text);font-family:Poppins,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) 12px env(safe-area-inset-bottom,0);overflow:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;bottom:-30px;color:var(--pink);opacity:.35;animation:up linear infinite;font-style:normal}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.phone{position:relative;width:min(400px,100%);height:min(720px,92vh);border:1px solid var(--line);border-radius:36px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.bar{position:absolute;top:16px;left:22px;right:22px;display:flex;gap:6px;z-index:3}
+.bar b{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .4s}
+.bar b.on{background:var(--pink)}
+.screen{position:absolute;inset:0;padding:64px 28px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .45s,transform .45s,visibility .45s}
+.screen.on{opacity:1;visibility:visible;transform:none}
+h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:46px;line-height:1.15;margin:18px 0 8px;text-shadow:0 0 24px rgba(255,92,138,.45)}
+p.sub{color:var(--mute);font-size:14px;max-width:28ch}
+.orb{font-size:84px;filter:drop-shadow(0 8px 24px rgba(255,92,138,.55));animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.08)}}
+
+/* Wadah media (GIF/video/gambar) */
+.media{display:flex;justify-content:center;align-items:center;width:100%}
+.media img,.media video{max-width:100%;max-height:230px;border-radius:20px;object-fit:contain}
+.media.big{flex:0 0 auto;margin-top:6px}
+.media.big img,.media.big video{width:auto;max-width:230px;max-height:230px}
+.vase{width:230px;max-height:100%}
+
+.row{display:flex;gap:18px;margin-top:30px}
+.round{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:24px;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.round:hover{transform:scale(1.08)}
+.round.yes{background:linear-gradient(135deg,#ff5c8a,#ff2e6a);border:0;box-shadow:0 10px 30px rgba(255,46,106,.45)}
+.round:focus-visible,.pill:focus-visible,.letter:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.pill{margin-top:28px;border:0;border-radius:99px;padding:13px 30px;font:600 15px Poppins;color:#fff;cursor:pointer;background:linear-gradient(135deg,#ff5c8a,#ff2e6a);box-shadow:0 10px 30px rgba(255,46,106,.4)}
+.letter{position:absolute;right:26px;bottom:34px;width:74px;border:0;background:none;cursor:pointer;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.paper{justify-content:flex-start;align-items:stretch;text-align:left;padding-top:54px}
+.paper h1{text-align:center;font-size:40px;margin-top:6px}
+.scroll{flex:1;overflow:auto;padding-right:8px;margin:8px 0 14px;font-size:14px;line-height:1.75;color:#f6dce5;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.scroll p{margin-bottom:14px}
+.sign{font-family:"Pinyon Script",cursive;font-size:30px;color:var(--rose)}
+.paper .pill{align-self:center;margin-top:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Layar bunga: judul dan teks lebih kecil */
+#bunga h1{font-size:30px;line-height:1.2;margin:0 0 6px;max-width:15em}
+#bunga p.sub{font-size:13px}

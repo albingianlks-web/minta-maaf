@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untukmu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main class="phone">
+  <div class="bar" aria-hidden="true"><b class="on"></b><b></b><b></b></div>
+
+  <section class="screen on" id="gate">
+    <div class="media" data-media="gate"><div class="orb" aria-hidden="true">💗</div></div>
+    <h1 data-text="gate.judul"></h1>
+    <p class="sub" data-text="gate.sub"></p>
+    <div class="row">
+      <button class="round" id="no" aria-label="Tidak">✕</button>
+      <button class="round yes" id="yes" aria-label="Ya, buka hadiahnya">✓</button>
+    </div>
+  </section>
+
+  <section class="screen" id="please">
+    <div class="media" data-media="please"><div class="orb" aria-hidden="true">🥺</div></div>
+    <h1 data-text="please.judul"></h1>
+    <p class="sub" data-text="please.sub"></p>
+    <button class="round" id="back" aria-label="Kembali" style="margin-top:28px">←</button>
+  </section>
+
+  <section class="screen" id="bunga">
+    <h1 data-text="bunga.judul" style="margin-top:0"></h1>
+    <p class="sub" data-text="bunga.sub"></p>
+    <div class="media big" data-media="bunga">
+      <!-- Gambar bawaan: dipakai kalau bunga.media dikosongkan -->
+      <svg class="vase" viewBox="0 0 230 300" role="img" aria-label="Tiga mawar merah dalam vas">
+        <defs>
+          <g id="rose">
+            <circle r="30" fill="#8d0f27"/><circle r="23" fill="#b3122f"/>
+            <path d="M-22 -4a22 22 0 0 1 40 -10" stroke="#e0425f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M-14 8a15 15 0 0 0 26 -6" stroke="#e0425f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M-6 -6a8 8 0 0 1 14 2" stroke="#ff8fa6" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <g stroke="#4f8a3c" stroke-width="5" fill="none" stroke-linecap="round"><path d="M115 105V195"/><path d="M70 150q25 15 45 45"/><path d="M160 150q-25 15 -45 45"/></g>
+        <path d="M115 175q38 -14 48 -38q-34 4 -48 38z" fill="#5c9b45"/><path d="M115 185q-38 -10 -50 -34q36 2 50 34z" fill="#4f8a3c"/>
+        <use href="#rose" x="115" y="62"/><use href="#rose" x="64" y="128"/><use href="#rose" x="168" y="130"/>
+        <path d="M78 205c-30 10 -38 50 -18 80c14 12 96 12 110 0c20 -30 12 -70 -18 -80c-14 -5 -60 -5 -74 0z" fill="#7d0b22"/>
+      </svg>
+    </div>
+    <button class="letter" id="open" aria-label="Buka surat">
+      <svg viewBox="0 0 80 58"><rect x="2" y="6" width="76" height="50" rx="5" fill="#f4cdd8"/><path d="M2 10l38 27l38 -27" stroke="#d98ba0" stroke-width="3" fill="none"/><circle cx="40" cy="34" r="8" fill="#b3122f"/><text x="40" y="38" text-anchor="middle" font-size="10" fill="#ffd3dc">♥</text></svg>
+    </button>
+  </section>
+
+  <section class="screen paper" id="note">
+    <h1 data-text="surat.judul"></h1>
+    <div class="scroll" id="text" tabindex="0"></div>
+    <button class="pill" id="close"></button>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
